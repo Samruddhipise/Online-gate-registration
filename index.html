@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GATE 2026 Registration Portal</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#eef2ff,#f8faff,#ffffff);
+min-height:100vh;
+color:#1f2937;
+transition:0.4s;
+}
+
+body.dark{
+background:linear-gradient(135deg,#0f172a,#111827,#1e293b);
+color:#fff;
+}
+
+/* NAVBAR */
+.navbar{
+padding:18px 30px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(255,255,255,0.7);
+backdrop-filter:blur(14px);
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+position:sticky;
+top:0;
+z-index:100;
+}
+
+.dark .navbar{
+background:rgba(15,23,42,.75);
+}
+
+.logo{
+font-size:22px;
+font-weight:700;
+color:#4f46e5;
+}
+
+.nav-actions{
+display:flex;
+gap:10px;
+}
+
+.btn{
+border:none;
+padding:10px 16px;
+border-radius:12px;
+cursor:pointer;
+font-weight:600;
+transition:.3s;
+}
+
+.btn:hover{
+transform:translateY(-2px);
+}
+
+.primary{
+background:linear-gradient(135deg,#4f46e5,#7c3aed);
+color:#fff;
+}
+
+.secondary{
+background:#e5e7eb;
+}
+
+.logout{
+background:#ef4444;
+color:#fff;
+}
+
+/* LAYOUT */
+.wrapper{
+display:grid;
+grid-template-columns:320px 1fr;
+gap:24px;
+padding:30px;
+}
+
+/* PROFILE */
+.profile{
+background:rgba(255,255,255,.75);
+backdrop-filter:blur(14px);
+padding:28px;
+border-radius:22px;
+box-shadow:0 20px 40px rgba(0,0,0,.08);
+text-align:center;
+}
+
+.dark .profile{
+background:rgba(255,255,255,.08);
+}
+
+.avatar{
+width:90px;
+height:90px;
+border-radius:50%;
+margin:auto;
+background:linear-gradient(135deg,#4f46e5,#7c3aed);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:32px;
+color:#fff;
+font-weight:700;
+margin-bottom:15px;
+}
+
+.profile h3{
+font-size:22px;
+margin-bottom:6px;
+}
+
+.profile p{
+font-size:14px;
+opacity:.8;
+margin:6px 0;
+}
+
+/* MAIN */
+.cards{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+margin-bottom:20px;
+}
+
+.card{
+background:#fff;
+padding:18px;
+border-radius:20px;
+box-shadow:0 15px 35px rgba(0,0,0,.06);
+text-align:center;
+font-weight:600;
+}
+
+.dark .card{
+background:rgba(255,255,255,.08);
+}
+
+/* STEP BAR */
+.steps{
+display:flex;
+justify-content:space-between;
+margin:20px 0 30px;
+position:relative;
+}
+
+.steps::before{
+content:'';
+position:absolute;
+top:16px;
+left:0;
+right:0;
+height:4px;
+background:#d1d5db;
+z-index:0;
+}
+
+.circle{
+width:34px;
+height:34px;
+border-radius:50%;
+background:#cbd5e1;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:700;
+z-index:1;
+position:relative;
+}
+
+.circle.active{
+background:linear-gradient(135deg,#4f46e5,#7c3aed);
+color:#fff;
+box-shadow:0 10px 20px rgba(79,70,229,.35);
+}
+
+/* FORM */
+.section{
+display:none;
+background:#fff;
+padding:28px;
+border-radius:24px;
+box-shadow:0 20px 40px rgba(0,0,0,.06);
+animation:fade .4s ease;
+}
+
+.section.active{
+display:block;
+}
+
+.dark .section{
+background:rgba(255,255,255,.08);
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(10px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+.section h3{
+margin-bottom:15px;
+font-size:22px;
+color:#4f46e5;
+}
+
+.row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px;
+}
+
+input,select{
+width:100%;
+padding:14px;
+border-radius:14px;
+border:1px solid #dbeafe;
+outline:none;
+margin:8px 0;
+font-size:14px;
+}
+
+input:focus{
+border-color:#4f46e5;
+box-shadow:0 0 0 4px rgba(79,70,229,.12);
+}
+
+/* Upload */
+.upload{
+padding:22px;
+border:2px dashed #6366f1;
+border-radius:18px;
+text-align:center;
+margin:10px 0;
+cursor:pointer;
+font-weight:600;
+background:#eef2ff;
+transition:.3s;
+}
+
+.upload:hover{
+transform:scale(1.02);
+}
+
+.preview{
+width:100px;
+height:100px;
+object-fit:cover;
+border-radius:14px;
+margin-top:10px;
+display:block;
+}
+
+/* ACTIONS */
+.actions{
+display:flex;
+justify-content:space-between;
+margin-top:22px;
+gap:10px;
+}
+
+/* SUCCESS */
+.success{
+display:none;
+background:#fff;
+padding:40px;
+border-radius:24px;
+text-align:center;
+box-shadow:0 20px 40px rgba(0,0,0,.08);
+}
+
+.success h2{
+color:#10b981;
+margin-bottom:10px;
+}
+
+/* ADMIN */
+#admin{
+display:none;
+margin-top:20px;
+background:#fff;
+padding:25px;
+border-radius:24px;
+box-shadow:0 20px 40px rgba(0,0,0,.08);
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+}
+
+th,td{
+padding:12px;
+border-bottom:1px solid #e5e7eb;
+text-align:left;
+}
+
+th{
+background:#eef2ff;
+}
+
+.delete{
+background:#ef4444;
+color:#fff;
+padding:8px 12px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+/* TOAST */
+.toast{
+position:fixed;
+bottom:25px;
+right:25px;
+background:#111827;
+color:#fff;
+padding:14px 20px;
+border-radius:14px;
+display:none;
+box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
+
+/* MOBILE */
+@media(max-width:900px){
+.wrapper{
+grid-template-columns:1fr;
+}
+
+.cards{
+grid-template-columns:1fr;
+}
+
+.row{
+grid-template-columns:1fr;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+<div class="logo">🎓 GATE 2026 Portal</div>
+
+<div class="nav-actions">
+<button class="btn secondary" onclick="toggleTheme()">🌙 Theme</button>
+<button class="btn logout" onclick="toggleAdmin()">Admin</button>
+</div>
+</div>
+
+<div class="wrapper">
+
+<!-- PROFILE -->
+<div class="profile">
+<div class="avatar">U</div>
+<h3 id="pname">User</h3>
+<p id="pemail">user@email.com</p>
+<hr style="margin:18px 0">
+<p>📅 Created: <span id="pdate"></span></p>
+<p>📘 Registration Panel</p>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<div class="cards">
+<div class="card">Step <span id="stepNum">1</span>/4</div>
+<div class="card">Saved ✔</div>
+<div class="card"><span id="progress">25</span>% Complete</div>
+</div>
+
+<div class="steps">
+<div class="circle active">1</div>
+<div class="circle">2</div>
+<div class="circle">3</div>
+<div class="circle">4</div>
+</div>
+
+<form id="form" onsubmit="return submitApp()">
+
+<!-- STEP 1 -->
+<div class="section active step">
+<h3>Personal Details</h3>
+<div class="row">
+<input id="name" placeholder="Full Name" required>
+<input id="email" placeholder="Email" required>
+</div>
+<div class="row">
+<input id="mobile" placeholder="Mobile Number">
+<input type="date" id="dob">
+</div>
+</div>
+
+<!-- STEP 2 -->
+<div class="section step">
+<h3>Academic Details</h3>
+<input placeholder="College Name">
+<input placeholder="University Name">
+<div class="row">
+<input placeholder="CGPA">
+<input placeholder="Passing Year">
+</div>
+</div>
+
+<!-- STEP 3 -->
+<div class="section step">
+<h3>Documents Upload</h3>
+
+<div class="upload" onclick="photo.click()">📷 Upload Photo</div>
+<input type="file" hidden id="photo" onchange="preview(this,'img1')">
+<img id="img1" class="preview">
+
+<div class="upload" onclick="sign.click()">✍ Upload Signature</div>
+<input type="file" hidden id="sign" onchange="preview(this,'img2')">
+<img id="img2" class="preview">
+
+<p style="margin-top:15px;font-weight:600;">💳 Fee: ₹800</p>
+</div>
+
+<!-- STEP 4 -->
+<div class="section step">
+<h3>Review & Submit</h3>
+<p id="review"></p>
+</div>
+
+<div class="actions">
+<button type="button" class="btn secondary" onclick="prev()">Back</button>
+<button type="button" class="btn primary" onclick="next()">Next</button>
+<button type="submit" class="btn primary">Submit</button>
+</div>
+
+</form>
+
+<div class="success" id="success">
+<h2>✅ Registration Successful</h2>
+<p id="appId"></p>
+</div>
+
+<!-- ADMIN -->
+<div id="admin">
+<h3>Admin Dashboard</h3>
+<input id="search" placeholder="Search..." onkeyup="filter()">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="table"></tbody>
+</table>
+</div>
+
+</div>
+</div>
+
+<div class="toast" id="toastBox"></div>
+
+<script>
+let step=0;
+let dataList=JSON.parse(localStorage.getItem("apps"))||[];
+
+pdate.innerText=new Date().toLocaleDateString();
+
+function next(){
+let s=document.querySelectorAll(".step");
+let c=document.querySelectorAll(".circle");
+
+if(step<3){
+s[step].classList.remove("active");
+c[step].classList.remove("active");
+step++;
+s[step].classList.add("active");
+c[step].classList.add("active");
+updateUI();
+}
+}
+
+function prev(){
+let s=document.querySelectorAll(".step");
+let c=document.querySelectorAll(".circle");
+
+if(step>0){
+s[step].classList.remove("active");
+c[step].classList.remove("active");
+step--;
+s[step].classList.add("active");
+c[step].classList.add("active");
+updateUI();
+}
+}
+
+function updateUI(){
+stepNum.innerText=step+1;
+progress.innerText=(step+1)*25;
+
+pname.innerText=name.value || "User";
+pemail.innerText=email.value || "user@email.com";
+document.querySelector(".avatar").innerText =
+(name.value.charAt(0)||"U").toUpperCase();
+
+if(step==3){
+review.innerHTML=`
+<b>Name:</b> ${name.value}<br><br>
+<b>Email:</b> ${email.value}<br><br>
+<b>Mobile:</b> ${mobile.value}
+`;
+}
+}
+
+function preview(input,id){
+let file=input.files[0];
+if(file){
+let reader=new FileReader();
+reader.onload=e=>{
+document.getElementById(id).src=e.target.result;
+}
+reader.readAsDataURL(file);
+}
+}
+
+function submitApp(){
+let id="GATE"+Math.floor(Math.random()*100000);
+
+dataList.push({
+name:name.value,
+email:email.value,
+id:id
+});
+
+localStorage.setItem("apps",JSON.stringify(dataList));
+
+form.style.display="none";
+success.style.display="block";
+appId.innerText="Application ID: "+id;
+
+toast("Application Submitted Successfully!");
+return false;
+}
+
+function toggleAdmin(){
+admin.style.display="block";
+form.style.display="none";
+success.style.display="none";
+load();
+}
+
+function load(){
+table.innerHTML="";
+dataList.forEach((d,i)=>{
+table.innerHTML+=`
+<tr>
+<td>${d.name}</td>
+<td>${d.email}</td>
+<td><button class="delete" onclick="del(${i})">Delete</button></td>
+</tr>`;
+});
+}
+
+function del(i){
+dataList.splice(i,1);
+localStorage.setItem("apps",JSON.stringify(dataList));
+load();
+toast("Deleted");
+}
+
+function filter(){
+let val=search.value.toLowerCase();
+table.innerHTML="";
+dataList.forEach((d,i)=>{
+if(d.name.toLowerCase().includes(val)){
+table.innerHTML+=`
+<tr>
+<td>${d.name}</td>
+<td>${d.email}</td>
+<td><button class="delete" onclick="del(${i})">Delete</button></td>
+</tr>`;
+}
+});
+}
+
+function toggleTheme(){
+document.body.classList.toggle("dark");
+}
+
+function toast(msg){
+toastBox.innerText=msg;
+toastBox.style.display="block";
+setTimeout(()=>{
+toastBox.style.display="none";
+},2200);
+}
+</script>
+
+</body>
+</html>
